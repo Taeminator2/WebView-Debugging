@@ -1,0 +1,9 @@
+# macOS
+.DS_Store
+
+# Xcode
+xcuserdata/
+
+# 기타
+Docs/
+CLAUDE.md
