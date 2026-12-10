@@ -1,0 +1,72 @@
+body {
+  margin: 0;
+  padding: 16px 16px 96px;
+  font-family: -apple-system, sans-serif;
+  background: #f6f1eb;
+  color: #3b2a1e;
+}
+
+h1 {
+  margin: 0 0 12px;
+  font-size: 24px;
+}
+
+#menu-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+#menu-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+  padding: 12px;
+  border-radius: 12px;
+  background: white;
+}
+
+.info span {
+  display: block;
+  margin-top: 4px;
+  font-size: 14px;
+  color: #8a7462;
+}
+
+.stepper {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.stepper button {
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 16px;
+  background: #eadfd3;
+  font-size: 18px;
+}
+
+.order-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 16px 32px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: white;
+  box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.1);
+}
+
+#order-button {
+  padding: 12px 24px;
+  border: none;
+  border-radius: 8px;
+  background: #6f4e37;
+  color: white;
+  font-size: 16px;
+}
