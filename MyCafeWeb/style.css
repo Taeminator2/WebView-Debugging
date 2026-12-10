@@ -6,6 +6,18 @@ body {
   color: #3b2a1e;
 }
 
+.app-banner {
+  margin-bottom: 12px;
+  padding: 12px;
+  border-radius: 8px;
+  background: #6f4e37;
+  color: white;
+}
+
+.in-app .app-banner {
+  display: none;
+}
+
 h1 {
   margin: 0 0 12px;
   font-size: 24px;
