@@ -26,7 +26,13 @@ class WebViewController: UIViewController {
         )
 
         let configuration = WKWebViewConfiguration()
+        configuration.applicationNameForUserAgent = "MyCafeApp"
         configuration.userContentController.add(self, name: "order")
+        configuration.userContentController.addUserScript(WKUserScript(
+            source: "window.appInfo = { userName: '홍길동' };",
+            injectionTime: .atDocumentStart,
+            forMainFrameOnly: true
+        ))
 
         webView = WKWebView(frame: .zero, configuration: configuration)
         webView.isInspectable = true
@@ -40,7 +46,15 @@ class WebViewController: UIViewController {
             webView.trailingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.trailingAnchor),
         ])
 
-        webView.load(URLRequest(url: url))
+        let cookie = HTTPCookie(properties: [
+            .originURL: url,
+            .path: "/",
+            .name: "session",
+            .value: "demo-token",
+        ])!
+        webView.configuration.websiteDataStore.httpCookieStore.setCookie(cookie) {
+            self.webView.load(URLRequest(url: self.url))
+        }
     }
 
     override func viewDidDisappear(_ animated: Bool) {
