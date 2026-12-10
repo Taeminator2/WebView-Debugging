@@ -54,7 +54,7 @@ function changeQuantity(id, delta) {
 // Swift → JS
 function applyMembership(rate) {
   discountRate = rate;
-  document.getElementById('membership').textContent = `멤버십 ${rate * 100}% 할인 적용 중`;
+  document.getElementById('membership').textContent = '멤버십 할인 적용 중';
   updateTotal();
 }
 
@@ -85,6 +85,14 @@ function showLastOrder() {
   document.getElementById('last-order').textContent = `최근 주문: ${names} (${lastOrder.total.toLocaleString()}원)`;
 }
 
+function showGreeting() {
+  document.getElementById('greeting').textContent = `${appInfo.userName}님, 안녕하세요!`;
+}
+
+if (navigator.userAgent.includes('MyCafeApp')) {
+  document.body.classList.add('in-app');
+}
+
 document.getElementById('menu-list').addEventListener('click', (event) => {
   const button = event.target.closest('button');
   if (!button) return;
@@ -94,3 +102,4 @@ document.getElementById('order-button').addEventListener('click', order);
 
 loadMenu();
 showLastOrder();
+showGreeting();

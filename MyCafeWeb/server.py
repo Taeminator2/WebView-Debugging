@@ -13,6 +13,9 @@ MENU = [
 class Handler(SimpleHTTPRequestHandler):
     def do_GET(self):
         if self.path == "/api/menu":
+            if "session=demo-token" not in self.headers.get("Cookie", ""):
+                self.send_error(401)
+                return
             body = json.dumps(MENU, ensure_ascii=False).encode("utf-8")
             self.send_response(200)
             self.send_header("Content-Type", "application/json; charset=utf-8")
