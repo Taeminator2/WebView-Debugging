@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "skills": {
+    "extract-taste": {
+      "source": "ibelick/skills",
+      "sourceType": "github",
+      "skillPath": "skills/extract-taste/SKILL.md",
+      "computedHash": "cac114b0a27a636dbc72fb4eaed4f7e8f5966fcdee7d6541799cbd28fe82637a"
+    }
+  }
+}

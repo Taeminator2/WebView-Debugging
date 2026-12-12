@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taste · WWDC25 WebKit sessions</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=JetBrains+Mono:wght@400;700&family=Noto+Sans+KR:wght@400..900&display=swap">
+<style>
+  :root { --canvas: #e9e9ec; --canvas-ink: #6e6e73; }
+  :root {
+    --taste-ground: #f1f2f3;
+    --taste-ink: #1f2224;
+    --taste-ink-soft: #7e7e7e;
+    --taste-panel: #e4e5e8;
+    --taste-accent: #4141ae;
+    --taste-title: #e94bf5;
+    --taste-highlight: #d8e4f4;
+    --taste-code-keyword: #e02a60;
+    --taste-code-type: #007284;
+    --taste-code-prop: #00a2ba;
+    --taste-code-call: #7e2aae;
+    --taste-sans: 'Archivo', 'Noto Sans KR', sans-serif;
+    --taste-mono: 'JetBrains Mono', ui-monospace, monospace;
+  }
+</style>
+<script src="canvas.js"></script>
+</head>
+<body>
+<!--
+TASTE · WWDC25 WebKit sessions
+Source:   developer.apple.com/videos/play/wwdc2025/231 (Meet WebKit for SwiftUI) and /233 (What's new in Safari and WebKit),
+          frames sampled from the 4K stream in the browser and measured on a 1920×1080 canvas · captured 2026-12-12
+          source.jpg is the reference: not committed, remove it before sharing
+Feels:    flat, quiet and code-first; pale grey ground, near-black wide headings, colour only in code and diagrams
+Rules:    - Ink #1f2224 on #f1f2f3 everywhere; no cards, no shadows, no borders around code
+          - Headings wide grotesk 600 at 76/84, tracking -0.01em, set top-left at the margin; title card 130/136
+          - Code sits on the ground, mono 32/43, Xcode light colours; one focus line marked by a #d8e4f4 band
+          - Diagram nodes solid #4141ae with white mono 24 text, radius 8; arrows 3px in the same indigo
+          - Title card: whole slide #e94bf5, black title in the lower half, speaker line bold mono 34
+          - Agenda: current item ink at 100%, the rest at 35%; no bullets, no numbers
+Swaps:    SF Pro Expanded → Archivo (wdth 112): SF is licensed; SF Mono → JetBrains Mono; hangul in Noto Sans KR
+Avoid:    dark code panels, gradients, more than one accent per slide, bullets, rounded cards with outlines
+Scale:    slide pieces are drawn at 0.5 (1920×1080 → 960×540); type values in labels are full size
+-->
+
+<template id="source" data-name="Source · WWDC25 'Meet WebKit for SwiftUI', diagram slide, 800×450 frame" data-w="720">
+  <style>:host { display:block; background:#fff; } img { display:block; width:100%; height:auto; } p { margin:0; padding:10px 14px; font:12px/16px system-ui; color:#6e6e73; }</style>
+  <img src="source.jpg" alt="Reference frame: a pale grey slide titled Navigation progress with four indigo nodes joined by arrows">
+  <p>developer.apple.com/videos/play/wwdc2025/231 · frame at 10:40 · reference only</p>
+</template>
+
+<template id="palette" data-name="Palette · pale ground, near-black ink, colour only in code" data-w="680">
+  <style>
+    :host { display:block; background:var(--taste-ground); color:var(--taste-ink); font:13px/18px var(--taste-sans); }
+    .wrap { padding:28px; }
+    .strip { display:flex; height:120px; border-radius:8px; overflow:hidden; outline:1px solid rgb(0 0 0 / .06); }
+    .keys { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin-top:20px; }
+    .keys i { display:block; width:16px; height:16px; border-radius:4px; margin-bottom:8px; outline:1px solid rgb(0 0 0 / .08); }
+    .role { color:var(--taste-ink-soft); }
+  </style>
+  <div class="wrap">
+    <div class="strip">
+      <div style="flex:78;background:#f1f2f3"></div><div style="flex:9;background:#4141ae"></div><div style="flex:6;background:#1f2224"></div><div style="flex:2;background:#d8e4f4"></div><div style="flex:1;background:#7e7e7e"></div><div style="flex:1;background:#e02a60"></div><div style="flex:1;background:#00a2ba"></div><div style="flex:1;background:#007284"></div><div style="flex:1;background:#7e2aae"></div>
+    </div>
+    <div class="keys">
+      <div><i style="background:#f1f2f3"></i>#f1f2f3<div class="role">ground · every content slide</div></div>
+      <div><i style="background:#1f2224"></i>#1f2224<div class="role">ink · headings, plain code</div></div>
+      <div><i style="background:#7e7e7e"></i>#7e7e7e<div class="role">soft ink · comments, captions</div></div>
+      <div><i style="background:#4141ae"></i>#4141ae<div class="role">accent · diagram nodes, arrows</div></div>
+      <div><i style="background:#e94bf5"></i>#e94bf5<div class="role">title card ground only</div></div>
+      <div><i style="background:#d8e4f4"></i>#d8e4f4<div class="role">focus band on one code line</div></div>
+      <div><i style="background:#e02a60"></i>#e02a60<div class="role">code · keywords</div></div>
+      <div><i style="background:#00a2ba"></i>#00a2ba / #007284 / #7e2aae<div class="role">code · props, types, calls</div></div>
+    </div>
+  </div>
+</template>
+
+<template id="fonts" data-name="Fonts · wide grotesk for headings, mono for code" data-w="640">
+  <style>
+    :host { display:block; background:var(--taste-ground); color:var(--taste-ink); }
+    .fam { padding:24px 28px; display:grid; grid-template-columns:auto 1fr; gap:6px 28px; align-items:end; border-bottom:1px solid rgb(0 0 0 / .08); }
+    .aa { font-size:104px; line-height:.8; font-weight:600; }
+    .set { font-size:14px; line-height:20px; color:var(--taste-ink-soft); word-break:break-all; }
+    .w { grid-column:1/-1; display:flex; justify-content:space-between; align-items:baseline; padding-top:12px; font-size:22px; }
+    .w span, .name { font:12px/16px system-ui; color:var(--taste-ink-soft); }
+    .name { grid-column:1/-1; }
+    .sans { font-family:var(--taste-sans); font-stretch:112%; }
+    .mono { font-family:var(--taste-mono); }
+  </style>
+  <div class="fam sans">
+    <div class="aa">Aa</div>
+    <div class="set">ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz 0123456789 웹뷰 디버깅</div>
+    <div class="w" style="font-weight:600">Communicate with the page <span>600 · titles, headings</span></div>
+    <div class="w" style="font-weight:400">Load and display content <span>400 · body lines</span></div>
+    <div class="name">Archivo, width 112 (swap for SF Pro Expanded) · hangul falls back to Noto Sans KR</div>
+  </div>
+  <div class="fam mono">
+    <div class="aa" style="font-size:88px">Aa</div>
+    <div class="set">ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz 0123456789 {}()=&gt;</div>
+    <div class="w" style="font-weight:700">Speaker Name, WebKit Engineer <span>700 · title card byline</span></div>
+    <div class="w" style="font-weight:400">self.page = WebPage() <span>400 · code, node labels</span></div>
+    <div class="name">JetBrains Mono (swap for SF Mono)</div>
+  </div>
+</template>
+
+<template id="type-scale" data-name="Type scale · title card to node label, full size" data-w="720">
+  <style>
+    :host { display:block; background:var(--taste-ground); color:var(--taste-ink); font-family:var(--taste-sans); font-stretch:112%; overflow:hidden; }
+    .row { display:grid; grid-template-columns:1fr 230px; align-items:baseline; gap:20px; padding:14px 28px; border-top:1px solid rgb(0 0 0 / .08); white-space:nowrap; }
+    .row:first-child { border-top:0; padding-top:24px; }
+    .label { font:12px/16px system-ui; color:var(--taste-ink-soft); white-space:normal; }
+    .mono { font-family:var(--taste-mono); font-stretch:100%; }
+  </style>
+  <div class="row"><span style="font-weight:600;font-size:130px;line-height:136px;letter-spacing:-.01em">Meet</span><span class="label">title card · 600 · 130/136 · −0.01em</span></div>
+  <div class="row"><span style="font-weight:600;font-size:76px;line-height:84px;letter-spacing:-.01em">Page loading</span><span class="label">slide title · 600 · 76/84 · −0.01em</span></div>
+  <div class="row"><span style="font-weight:500;font-size:48px;line-height:58px">Communicate</span><span class="label">agenda item · 500 · 48/58</span></div>
+  <div class="row"><span style="font-weight:400;font-size:36px;line-height:48px">More common than we think</span><span class="label">body line · 400 · 36/48</span></div>
+  <div class="row mono"><span style="font-weight:700;font-size:34px;line-height:42px">Speaker, Role</span><span class="label">byline · mono 700 · 34/42</span></div>
+  <div class="row mono"><span style="font-size:32px;line-height:43px">var urlToOpen: URL?</span><span class="label">code · mono 400 · 32/43</span></div>
+</template>
+
+<template id="signature" data-name="Signature · magenta title card, half scale" data-w="960" data-h="540">
+  <style>
+    :host { display:block; height:100%; background:var(--taste-title); color:#000; position:relative; overflow:hidden; }
+    .mark { position:absolute; left:50px; top:22px; font:700 30px/1 var(--taste-sans); font-stretch:112%; letter-spacing:-.01em; }
+    h1 { position:absolute; left:50px; top:262px; margin:0; font:600 65px/68px var(--taste-sans); font-stretch:112%; letter-spacing:-.01em; }
+    p { position:absolute; left:50px; top:342px; margin:0; font:700 17px/21px var(--taste-mono); }
+  </style>
+  <div class="mark">Lab 26</div>
+  <h1>Inspect your WebView</h1>
+  <p>Jordan Lee, Web Platform Engineer</p>
+</template>
+
+<template id="code-slide" data-name="Code · on the ground, one focus line, half scale" data-w="720" data-h="405">
+  <style>
+    :host { display:block; height:100%; background:var(--taste-ground); color:var(--taste-ink); }
+    pre { margin:0; padding:40px 50px; font:400 16px/21.5px var(--taste-mono); white-space:pre; }
+    .k { color:var(--taste-code-keyword); } .t { color:var(--taste-code-type); } .p { color:var(--taste-code-prop); } .c { color:var(--taste-code-call); } .m { color:var(--taste-ink-soft); }
+    .hl { background:var(--taste-highlight); margin:0 -8px; padding:2px 8px; border-radius:3px; }
+  </style>
+  <pre><span class="m">// Keep the session cookie before the first load</span>
+
+<span class="k">let</span> <span class="p">store</span> = <span class="t">WKWebsiteDataStore</span>.<span class="c">default</span>()
+<span class="k">let</span> <span class="p">cookie</span> = <span class="t">HTTPCookie</span>(<span class="p">properties</span>: [
+    .<span class="p">name</span>: <span class="k">"session"</span>,
+    .<span class="p">value</span>: <span class="k">"demo-token"</span>,
+])!
+
+<span class="hl"><span class="k">await</span> <span class="p">store</span>.<span class="p">httpCookieStore</span>.<span class="c">setCookie</span>(<span class="p">cookie</span>)</span>
+<span class="p">webView</span>.<span class="c">load</span>(<span class="t">URLRequest</span>(<span class="p">url</span>: <span class="p">menuURL</span>))</pre>
+</template>
+
+<template id="diagram" data-name="Diagram · indigo nodes and elbow arrows, half scale" data-w="720" data-h="320">
+  <style>
+    :host { display:block; height:100%; background:var(--taste-ground); }
+    svg { display:block; width:100%; height:100%; }
+    rect { fill:var(--taste-accent); }
+    text { fill:#fff; font:400 12px var(--taste-mono); }
+    path { stroke:var(--taste-accent); stroke-width:1.5; fill:none; }
+    polygon { fill:var(--taste-accent); }
+  </style>
+  <svg viewBox="0 0 720 320" aria-label="Four indigo nodes: Swift calls evaluateJavaScript, the page runs it, posts a message back, and the handler receives it">
+    <rect x="60" y="50" width="220" height="44" rx="4"/><text x="170" y="76" text-anchor="middle">evaluateJavaScript()</text>
+    <rect x="400" y="50" width="220" height="44" rx="4"/><text x="510" y="76" text-anchor="middle">page script</text>
+    <rect x="400" y="200" width="220" height="44" rx="4"/><text x="510" y="226" text-anchor="middle">postMessage()</text>
+    <rect x="60" y="200" width="220" height="44" rx="4"/><text x="170" y="226" text-anchor="middle">didReceive message</text>
+    <path d="M280 72 H392"/><polygon points="400,72 391,67 391,77"/>
+    <path d="M510 94 V192"/><polygon points="510,200 505,191 515,191"/>
+    <path d="M400 222 H288"/><polygon points="280,222 289,217 289,227"/>
+  </svg>
+</template>
+
+<template id="agenda" data-name="Agenda · current item full ink, the rest faded, half scale" data-w="480" data-h="300">
+  <style>
+    :host { display:block; height:100%; background:var(--taste-ground); color:var(--taste-ink); font-family:var(--taste-sans); font-stretch:112%; }
+    ol { list-style:none; margin:0; padding:60px 50px; display:grid; gap:14px; }
+    li { font:500 24px/29px var(--taste-sans); font-stretch:112%; opacity:.35; }
+    li.now { opacity:1; }
+  </style>
+  <ol><li>Load a page</li><li class="now">Talk to the page</li><li>Share a session</li></ol>
+</template>
+
+<template id="application" data-name="Application · a comparison table slide in the taste, half scale" data-w="640" data-h="360">
+  <style>
+    :host { display:block; height:100%; background:var(--taste-ground); color:var(--taste-ink); font-family:var(--taste-sans); }
+    .wrap { padding:34px 50px; }
+    h2 { margin:0 0 26px; font:600 38px/42px var(--taste-sans); font-stretch:112%; letter-spacing:-.01em; }
+    table { width:100%; border-collapse:collapse; font-size:16px; }
+    th { text-align:left; font:600 12px/16px var(--taste-sans); color:var(--taste-ink-soft); padding:0 0 8px; }
+    td { padding:11px 0; border-top:1px solid rgb(31 34 36 / .12); vertical-align:top; }
+    td:first-child { font:700 14px/20px var(--taste-mono); color:var(--taste-accent); width:150px; }
+  </style>
+  <div class="wrap">
+    <h2>값을 넘기는 세 길</h2>
+    <table>
+      <tr><th>방법</th><th>언제 정해지나</th></tr>
+      <tr><td>User-Agent</td><td>WebView를 만들 때</td></tr>
+      <tr><td>User Script</td><td>문서가 시작될 때</td></tr>
+      <tr><td>Cookie</td><td>첫 요청 전에</td></tr>
+    </table>
+  </div>
+</template>
+</body>
+</html>
